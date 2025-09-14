@@ -1,0 +1,73 @@
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #FFFEFB;
+    padding: 0 20px;
+}
+
+.header-container .box {
+    display: flex;
+    align-items: center;
+}
+
+.header-container .box .logo {
+    display: flex;
+    gap: 10px;
+    margin-left: 30px;
+    margin-right: 30px;
+}
+
+.header-container .box .logo .text-icon{
+    color: #D32F2F;
+    font-weight: 600;
+    font-size: 25px;
+    margin-bottom: 0px;
+    margin-top: 5px;
+    padding-top: 15px;
+    padding-bottom: 10px;
+}
+
+.header-container .box .logo .icon{
+    padding-top: 5px;
+    font-size: 20px;
+}
+
+.header-container .box .menu-content {
+    display: flex;
+    gap: 30px;
+}
+
+.header-container .box .menu-content .content {
+    padding: 10px 0;
+}
+
+.header-container .box .menu-content a {
+    text-decoration: none;
+    color: #A78F85;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 4px;
+    transition: all 0.7s ease;
+    font-size: 15px;
+}
+
+.header-container .box .menu-content a:hover {
+    background-color: #FF6B35;
+    color: #FFFEFB;
+}
+
+.header-container .login a {
+    text-decoration: none;
+    color: #DD605F;
+    font-weight: 600;
+    padding: 8px 16px;
+    border: 1px solid #DD605F;
+    border-radius: 4px;
+    transition: all 0.7s ease;
+}
+
+.header-container .login a:hover {
+    background-color: #DD605F;
+    color: white;
+}

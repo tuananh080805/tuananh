@@ -1,0 +1,48 @@
+.section-container {
+    background-color: #FFF2D6;
+    padding: 30px 100px 0px 100px;
+}
+.section-container .box {
+    display: flex;
+    flex-direction: column;
+    border-radius: 30px;
+    background: linear-gradient(to right, #C8502A, #8B1D0D);
+}
+.section-container .box:hover {
+    transform: translateY(-10px);
+}
+.section-container .box .row1 h1 {
+    text-align: center;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: #FFFEFB;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+.section-container .box .row2 h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #FFFEFB;
+}
+.section-container .box .row3{
+    margin-bottom: 80px;
+}
+.section-container .box .row3 .text-content {
+    text-align: center;
+}
+.section-container .box .row3 .text-content a{
+    display: inline-block;
+    padding: 15px 20px 15px 20px;
+    border-radius: 220px;
+    background-color: #FFFEFB;
+    color : #C8502A;
+    text-decoration: none;
+    font-weight: 600;
+}
+.section-container .box .row3 .text-content a:hover{
+    background-color: #efdfa9;
+    transition: all 1s ease;
+}
+
