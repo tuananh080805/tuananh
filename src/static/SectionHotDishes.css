@@ -1,0 +1,50 @@
+.hotdishes-container {
+    background-color: #FFF2D6;
+    padding: 30px 100px 50px 100px;
+}
+.hotdishes-container .box{
+    display: flex;
+    flex-direction: column  ;
+}
+.hotdishes-container .box1 .title{
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    font-family: monospace;
+}
+.hotdishes-container .box2{
+    display: flex;
+    border-radius: 30px;
+    justify-content: space-around;
+    padding-top: 50px;
+}
+.hotdishes-container .box2 .hotdish-item{
+    display: flex;
+    flex-direction: column;
+    /* padding: 60px 120px 60px 120px; */
+    text-align: center;
+}
+.hotdishes-container .box2 .hotdish-item a{
+    text-decoration: none;
+}
+
+.hotdishes-container .box2 .hotdish-item a:hover {
+    transform: translateY(-10px);
+    transition: all 0.7s ease;
+}
+
+.hotdishes-container .box2 .hotdish-item .dish-content{
+    color: #8D6E63;
+    font-size: 25px;
+    background-color: white;
+    border-radius: 0px 0px 20px 20px;
+
+}
+
+.hotdish-item a .dish-image{
+    background: linear-gradient(to right, #FE6935, #D6332F);
+        border-radius: 20px 20px 0px 0px;
+        padding: 60px 150px 60px 150px;
+        font-size: 50px;
+        color: #D6332F;
+}
