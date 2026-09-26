@@ -1,7 +1,25 @@
-body {
-  font-family: Arial, sans-serif;
-  line-height: 1.5;
-  background: #f4f4f4;
-  color: #333;
-  box-sizing: border-box;
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --primary: #e8552d;
+  --primary-dark: #c9361f;
+  --accent: #ffb547;
+  --bg: #fff8ee;
+  --surface: #ffffff;
+  --text: #2d1f1a;
+  --muted: #8a7169;
+  --radius: 20px;
+  --shadow: 0 10px 30px rgba(120, 50, 20, 0.12);
 }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a { color: inherit; text-decoration: none; }

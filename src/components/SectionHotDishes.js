@@ -1,94 +1,66 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import "../static/SectionHotDishes.css"
+import "../static/SectionHotDishes.css";
 
-
+const formatPrice = (n) => n.toLocaleString("vi-VN") + "₫";
 
 const SectionHotDishes = () => {
     const [hotDishes, setHotDishes] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    const HandlePost = async () => {
-        try {
-            const res = await fetch("url",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json", // gửi JSON
-                    },
-                    body: JSON.stringify({
-                        name: "ChatGPT",
-                        age: 25,
-                    }),
-                }
-            );
-            const data = await res.json();
-            console.log(data);
-
-        }
-        catch (error) {
-            console.error("Error:", error);
-        }
-    };
-
-    const HandleGet = async () => {
-        try {
-            const res = await fetch("url");
-            const data = await res.json();
-            return data;
-        }
-        catch (error) {
-            console.error("Error:", error);
-        }
-    };
-
     useEffect(() => {
-        fetch("https://dummyjson.com/products?limit=3")// thay url vao day
+        fetch("https://dummyjson.com/recipes?limit=6&sortBy=rating&order=desc") // thay url vao day
             .then((response) => {
                 if (!response.ok) {
                     throw new Error("Network response was not ok");
                 }
                 return response.json();
             })
-            .then((data) => {
-                setHotDishes(data.products);
-                setLoading(false);
+            .then((data) => setHotDishes(data.recipes))
+            .catch((err) => {
+                console.error("Error fetching hot dishes:", err);
+                setError(err);
             })
-            .catch((error) => {
-                console.error("Error fetching hot dishes:", error);
-                setError(error);
-                setLoading(false);
-            });
-    }, []); 
-
-    if (loading) return <div>Đang tải...</div>;
-    if (error) return <div>Lỗi: {error.message}</div>;
+            .finally(() => setLoading(false));
+    }, []);
 
     return (
-        <div className="hotdishes-container">
-            <div className="box">
-                <div className="box1">
-                <div className="title">Món Ăn Nổi Bật Hôm Nay</div>
+        <section className="dishes">
+            <div className="dishes-head">
+                <h2>Món Ăn Nổi Bật Hôm Nay</h2>
+                <p>Được thực khách yêu thích và đánh giá cao nhất</p>
             </div>
-            <div className="box2">
+
+            {error && <div className="dishes-state">Lỗi: {error.message}</div>}
+
+            <div className="dishes-grid">
+                {loading &&
+                    Array.from({ length: 6 }).map((_, i) => (
+                        <div key={i} className="dish-card skeleton" />
+                    ))}
+
                 {hotDishes.map((dish) => (
-                    <div key={dish.id} className="hotdish-item">
-                        <Link to={`/dish/${dish.id}`}>
-                            <div className="dish-image">
-                                🍖
+                    <Link key={dish.id} to={`/dish/${dish.id}`} className="dish-card">
+                        <div className="dish-image">
+                            <img src={dish.image} alt={dish.name} loading="lazy" />
+                            <span className="dish-rating">⭐ {dish.rating}</span>
+                        </div>
+                        <div className="dish-content">
+                            <h3 className="dish-name">{dish.name}</h3>
+                            <div className="dish-meta">
+                                <span>⏱ {dish.prepTimeMinutes + dish.cookTimeMinutes} phút</span>
+                                <span>{dish.cuisine}</span>
                             </div>
-                            <div className="dish-content">
-                                <div className="dish-name">{dish.name}Tên món ăn</div>
-                                <div className="dish-price">Giá tiền: {dish.price}₫</div>
+                            <div className="dish-footer">
+                                <span className="dish-price">{formatPrice(dish.caloriesPerServing * 150)}</span>
+                                <span className="dish-add">+</span>
                             </div>
-                        </Link>
-                    </div>
+                        </div>
+                    </Link>
                 ))}
             </div>
-            </div>
-            
-        </div>
+        </section>
     );
 };
 
